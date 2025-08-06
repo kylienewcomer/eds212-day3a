@@ -1,0 +1,57 @@
+---
+title: "day-3a"
+format: html
+editor: visual
+---
+
+```{r}
+library(deSolve)
+library(tidyverse)
+```
+
+```{r}
+time_seq <- seq(from = 0, to = 0.2, by = 0.001)
+
+parameter_example <- c(lambda = 0.4, delta = 0.06)
+
+init_cond_example <- c(C = 4.8)
+```
+
+```{r}
+df_equation_example <- function(time_seq, init_cond_example, parameter_example){
+  
+  with(as.list(c(init_cond_example, parameter_example)), {
+  
+  dCdt = lambda * C^2 - 3.1 * delta
+  
+  return(list(c(dCdt)))
+    
+  })
+  
+}
+
+
+```
+
+```{r}
+approx_df_ex <- ode(y = init_cond_example,
+                    times = time_seq,
+                    func = df_equation_example,
+                    parms = parameter_example)
+
+class(approx_df_ex)
+```
+
+```{r}
+approx_df_ex <- data.frame(approx_df_ex)
+
+class(approx_df_ex)
+
+
+```
+
+```{r}
+ggplot(approx_df_ex, aes(time, C)) +
+  geom_point(size = 0.1)
+```
+
